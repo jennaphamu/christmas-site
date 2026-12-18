@@ -34,15 +34,13 @@ button:disabled{opacity:.45;cursor:default}
 </style></head><body class="shut">
 
 <style>
-#intro{position:fixed;inset:0;z-index:9;background:var(--ox);transition:opacity .5s}
-#intro::before{content:"";position:absolute;inset:0;background:var(--paper) url(photos/paper.jpg) 0 0/396px auto;opacity:0;transition:opacity .28s}
-#intro.paper::before{opacity:1}
+#intro{position:fixed;inset:0;z-index:9;background:var(--paper) url(photos/paper.jpg) 0 0/396px auto;transition:opacity .5s}
 #intro.gone{opacity:0;pointer-events:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
 #intro .ribbon{position:absolute;left:0;right:0}#intro .ribbon:first-of-type{top:0}#intro .ribbon:last-of-type{bottom:0}
 #star{position:absolute;inset:37px 0;width:100%;border:0;border-radius:0;display:block;min-height:0;padding:0;background:none}
 #star:disabled{cursor:progress;opacity:1}
-#star span{position:absolute;left:0;right:0;bottom:26px;font-size:46px;line-height:1;color:var(--honey)}
+#star span{position:absolute;left:0;right:0;bottom:26px;font-size:46px;line-height:1;color:var(--deep)}
 </style>
 <div id="intro"><div class="ribbon"></div><canvas id="sky" aria-hidden="true"></canvas><button id="star" disabled aria-label="Tap the star to open"><span class="pen"></span></button><div class="ribbon"></div></div>
 
@@ -98,6 +96,7 @@ body.in .print{animation:settle 1.25s cubic-bezier(.2,.75,.25,1) both}
 #seek{flex:1 1 150px;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
 #seek::-webkit-slider-runnable-track{height:6px;background:#e2c9a6;border-radius:3px}#seek::-moz-range-track{height:6px;background:#e2c9a6;border-radius:3px}
 #seek::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-6px;background:var(--red);border-radius:50%}#seek::-moz-range-thumb{width:18px;height:18px;background:var(--red);border:0;border-radius:50%}
+#soon{margin:-8px 0 14px;font-size:24px;line-height:1;color:var(--red);transform:rotate(-1.5deg);transform-origin:left}
 #note{min-height:22px;margin:10px 0 0;font-size:14px}
 .ging-edge{height:18px;background:var(--ging)}
 @media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.deck{max-width:420px}.side-list .berry{display:none}}
@@ -118,6 +117,7 @@ body.in .print{animation:settle 1.25s cubic-bezier(.2,.75,.25,1) both}
  </div></div>
  <div class="side-list"><img class="berry" src="stickers/strawberry.png" alt="">
   <ol id="songs" aria-label="Songs"></ol>
+  <p id="soon" class="pen" hidden></p>
   <div class="keys"><button id="pp" class="solid">Play</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><a class="btn" id="out" target="_blank" rel="noopener" hidden>Stream it</a></div>
   <p id="note" role="status"></p></div>
 </div></section>
@@ -239,30 +239,52 @@ const isTape=k=>TAPES.includes(k);
 
 /* ---- the star: 20 facets, lit and turning, then thrown outward ---- */
 const sky=$('sky'),x=sky.getContext('2d');let W,H,burst=0,bits=[],alive=true;
-const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;sky.width=W*d;sky.height=H*d;x.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+let D=1;const size=()=>{const d=D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;sky.width=W*d;sky.height=H*d;x.setTransform(d,0,0,d,0,0)};
+const dpr=(px,py,r,k)=>{const c=Math.cos(r)*k*D,n=Math.sin(r)*k*D;return[c,n,-n,c,px*D,py*D]};size();addEventListener('resize',size);
 const rim=[...Array(10)].map((_,i)=>{const r=i%2?.44:1,t=-Math.PI/2+i*Math.PI/5;return[Math.cos(t)*r,Math.sin(t)*r,0]});
 const faces=[];for(const z of[.34,-.34])rim.forEach((p,i)=>faces.push({v:[[0,0,z],p,rim[(i+1)%10]],a:Math.atan2(p[1],p[0])+.3,s:.7+Math.random()*1.1,w:(Math.random()-.5)*9}));
-const ramp=[[58,4,10],[126,7,18],[205,18,38],[240,40,58],[255,150,140],[255,244,222]];
-const shade=t=>{t=Math.max(0,Math.min(.999,t))*5;const i=t|0,f=t-i;return`rgb(${ramp[i].map((v,k)=>v+(ramp[i+1][k]-v)*f|0)})`};
-const snow=[...Array(70)].map(()=>[Math.random(),Math.random(),Math.random()<.2?6:3,.02+Math.random()*.05]);
+const ramp=[[92,18,51],[184,51,106],[255,111,174],[255,194,220],[255,255,255]];
+const shade=t=>{t=Math.max(0,Math.min(.999,t))*4;const i=t|0,f=t-i;return`rgb(${ramp[i].map((v,k)=>v+(ramp[i+1][k]-v)*f|0)})`};
+/* falling stars: drawn once into little pictures, then just moved, so phones stay smooth.
+   z is depth: far ones (z near 0) are smaller, paler and slower. A few soft pink snowflakes mixed in */
+const FALL=[['#ff8fbf','#f7b6d0'],['#d8344f','#ecaab0'],['#e0ad3e','#efd7a6'],['#f4a3c6','#f8cfe0']];
+function sprite(col,flake){const c=document.createElement('canvas'),n=64;c.width=c.height=n;const g=c.getContext('2d');g.translate(n/2,n/2);g.fillStyle=g.strokeStyle=col;g.lineCap=g.lineJoin='round';
+ if(flake){g.lineWidth=4;for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-26);g.moveTo(0,-15);g.lineTo(-7,-21);g.moveTo(0,-15);g.lineTo(7,-21);g.stroke()}}
+ else{g.lineWidth=7;g.beginPath();for(let i=0;i<10;i++){const r=i%2?11:27,t=-Math.PI/2+i*Math.PI/5;g.lineTo(Math.cos(t)*r,Math.sin(t)*r)}g.closePath();g.fill();g.stroke()}return c}
+const SPR={near:FALL.map(([c])=>sprite(c)),far:FALL.map(([,c])=>sprite(c)),flake:[sprite('#f3a6c6',1),sprite('#f8cadc',1)]};
+let snow=[];
+function sow(){const n=Math.round(Math.max(34,Math.min(80,W*H/9500)));snow=[...Array(n)].map((_,i)=>{const z=Math.random()**1.3,flake=i%7===3;
+ return{x:Math.random(),y:Math.random(),z,flake,k:Math.random()*4|0,sz:(flake?7:6)+z*(flake?10:15),v:14+z*42,sw:6+Math.random()*14,ph:Math.random()*6.28,sp:(.3+Math.random()*.7)*(Math.random()<.5?-1:1),r:Math.random()*6.28,a:.55+z*.4}})}
+sow();addEventListener('resize',sow);
 let last=performance.now();
 function frame(now){if(!alive)return;const dt=Math.min(.05,(now-last)/1e3);last=now;x.clearRect(0,0,W,H);
  const t=burst?(now-burst)/1e3:0,R=Math.min(W*.4,H*.31),fade=Math.max(0,1-t*2.2);
- x.fillStyle='#e2b478';for(const s of snow){s[1]=(s[1]+s[3]*dt)%1;x.globalAlpha=(s[2]>3?.9:.45)*fade;x.fillRect(Math.round(s[0]*W/3)*3,Math.round(s[1]*H/3)*3,s[2],s[2])}x.globalAlpha=1;
- if(fade){const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,R*(1.7+t*3));g.addColorStop(0,`rgba(227,24,45,${.5*fade})`);g.addColorStop(1,'rgba(227,24,45,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+ const air=Math.max(0,1-t*1.6);
+ if(air)for(const s of snow){if(!calm){s.y+=s.v*dt/H;s.r+=s.sp*dt;s.ph+=dt*.9;if(s.y>1.05){s.y=-.05;s.x=Math.random()}}
+  const px=s.x*W+Math.sin(s.ph)*s.sw,py=s.y*H,dc=Math.hypot(px-W/2,py-H/2)/(R*1.25);
+  /* the fewest right behind the big star */
+  const a=s.a*air*Math.min(1,Math.max(0,dc-.45)*1.6);if(a<.02)continue;
+  x.globalAlpha=a;x.setTransform(...dpr(px,py,s.r,s.sz/64));x.drawImage(s.flake?SPR.flake[s.k%2]:(s.z<.45?SPR.far:SPR.near)[s.k],-32,-32)}
+ x.globalAlpha=1;x.setTransform(D,0,0,D,0,0);
+ /* soft pink glow behind the star, a light shadow under it, and a pink flash that melts away on the burst */
+ if(!t){const g=x.createRadialGradient(W/2,H/2,R*.2,W/2,H/2,R*1.55);g.addColorStop(0,'rgba(255,111,174,.30)');g.addColorStop(1,'rgba(255,111,174,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.translate(W/2,H/2+R*1.12);x.scale(1,.16);const sh=x.createRadialGradient(0,0,0,0,0,R*.75);sh.addColorStop(0,'rgba(92,18,51,.22)');sh.addColorStop(1,'rgba(92,18,51,0)');x.fillStyle=sh;x.beginPath();x.arc(0,0,R*.75,0,6.3);x.fill();x.restore()}
+ else{const f=Math.max(0,1-t*2.4);if(f){const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,R*(1.2+t*6));g.addColorStop(0,`rgba(255,194,220,${.75*f})`);g.addColorStop(.5,`rgba(255,150,200,${.35*f})`);g.addColorStop(1,'rgba(255,150,200,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}}
  const ry=calm?.35:Math.sin(now/1500)*.85,rx=.12,out=faces.map(f=>{const spin=t*f.w,c=Math.cos(spin),n=Math.sin(spin);
   const p=f.v.map(v=>{let[a,b,z]=v;if(t){const mx=Math.cos(f.a)*.4,my=Math.sin(f.a)*.4;a-=mx;b-=my;[a,b]=[a*c-b*n,a*n+b*c];const d=1+t*f.s*5;a+=mx*d;b+=my*d}
    const X=a*Math.cos(ry)+z*Math.sin(ry),Z=-a*Math.sin(ry)+z*Math.cos(ry);return[X,b*Math.cos(rx)-Z*Math.sin(rx),b*Math.sin(rx)+Z*Math.cos(rx)]});
   const u=p[1].map((v,i)=>v-p[0][i]),w=p[2].map((v,i)=>v-p[0][i]);let N=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const L=Math.hypot(...N)||1;N=N.map(v=>v/L*(N[2]<0?-1:1));
-  return{p,z:(p[0][2]+p[1][2]+p[2][2]),l:.36+(-.62*N[0]-.6*N[1])*.78+Math.pow(Math.max(0,-.5*N[0]-.4*N[1]+.75*N[2]),14)*.25}}).sort((a,b)=>a.z-b.z);
+  const rx2=2*N[2]*N[0],ry2=2*N[2]*N[1]-.15,sky=ry2<0?.62+Math.min(.3,-ry2*.5):.18+Math.max(0,.3+ry2*.4)*.4,glint=Math.pow(Math.max(0,1-Math.abs(rx2+.35)*3.2),3)*Math.max(0,-ry2+.2);
+  return{p,z:(p[0][2]+p[1][2]+p[2][2]),l:sky*.72+(-.4*N[0]-.4*N[1])*.3+glint*.55+Math.pow(Math.max(0,-.5*N[0]-.4*N[1]+.75*N[2]),18)*.35}}).sort((a,b)=>a.z-b.z);
  for(const f of out){const P=f.p.map(v=>{const k=R*(1+v[2]*.18);return[W/2+v[0]*k,H/2+v[1]*k]});x.beginPath();P.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();
-  const m=x.createLinearGradient(...P[0],(P[1][0]+P[2][0])/2,(P[1][1]+P[2][1])/2);m.addColorStop(0,shade(f.l+.16));m.addColorStop(.55,shade(f.l));m.addColorStop(1,shade(f.l-.14));x.fillStyle=x.strokeStyle=m;x.lineWidth=.8;x.fill();x.stroke()}
+  const m=x.createLinearGradient(...P[0],(P[1][0]+P[2][0])/2,(P[1][1]+P[2][1])/2);m.addColorStop(0,shade(f.l+.2));m.addColorStop(.5,shade(f.l));m.addColorStop(1,shade(f.l-.22));x.fillStyle=x.strokeStyle=m;x.lineWidth=.8;x.fill();x.stroke()}
  if(!t&&!calm){const k=Math.max(0,Math.sin(now/700)),gx=W/2+Math.sin(ry)*R*.34,gy=H/2;x.fillStyle='#fff8e6';for(const[a,b]of[[k*R*.2,3],[3,k*R*.2]])x.fillRect(gx-a,gy-b,a*2,b*2)}
  for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=500*dt;b.r+=b.w*dt;x.save();x.translate(b.x,b.y);x.rotate(b.r);x.drawImage(b.i,-b.s/2,-b.s*b.i.naturalHeight/b.i.naturalWidth/2,b.s,b.s*b.i.naturalHeight/b.i.naturalWidth);x.restore()}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 async function enter(fast){if(burst)return;burst=performance.now();$('star').querySelector('span').hidden=true;$('intro').classList.add('paper');
- if(!fast&&!calm){chimeHit();const im=BURST.map(k=>IMG[k]).filter(m=>m.complete&&m.naturalWidth),tapes=im.filter(m=>/tape/.test(m.src)),small=im.filter(m=>!/tape/.test(m.src));
+ if(!fast)sparkle();
+ if(!fast&&!calm){const im=BURST.map(k=>IMG[k]).filter(m=>m.complete&&m.naturalWidth),tapes=im.filter(m=>/tape/.test(m.src)),small=im.filter(m=>!/tape/.test(m.src));
   for(let i=0;i<60;i++){const tape=i%10===9&&tapes.length,a=Math.random()*6.28,v=250+Math.random()*900,pool=tape?tapes:small;if(!pool.length)break;
    bits.push({x:W/2,y:H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-260,r:a,w:(Math.random()-.5)*(tape?4:8),s:tape?90+Math.random()*50:26+Math.random()*50,i:pool[i%pool.length]})}
   await wait(1150)}
@@ -273,12 +295,43 @@ Promise.race([ready,wait(6000)]).then(()=>{$('star').disabled=false;$('star').qu
 if(['#listen','#photobooth'].includes(location.hash))enter(true);
 
 /* ---- record player. Songs without a file play original placeholder chimes ---- */
-let ac,cur=0,on=false,pos=0,tick=0,nextN=0,step=0,seq=0,armDown=false;const au=new Audio(),LEN=24;au.preload='metadata';
+let ac,cur=0,on=false,pos=0,tick=0,nextN=0,step=0,seq=0,armDown=false;const au=new Audio();au.preload='metadata';
 const ctx=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
-function bell(f,at,v=.16){for(const[m,g,d]of[[1,1,1.5],[2.76,.35,.6],[5.4,.12,.25]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*m;a.gain.setValueAtTime(v*g,at);a.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(a).connect(ac.destination);o.start(at);o.stop(at+d)}}
-function chimeHit(){try{const c=ctx();[523,659,784,1047,1319].forEach((f,i)=>bell(f,c.currentTime+i*.06,.12))}catch{}}
-const sc=[0,2,4,7,9,12,14,16],beat=()=>.27+cur*.035;
-function chimes(){while(nextN<ac.currentTime+.25){const s=Math.sin((step%16+1)*(cur+2.3)*12.9)*43758,r=s-Math.floor(s);if(step%4===0)bell(196*2**(([0,9,5,7][(step/4|0)%4]+cur*2)/12),nextN,.12);if(r>.28)bell(523*2**((sc[r*97%8|0]+cur*2)/12),nextN,.1);step++;nextN+=beat()}}
+/* ---- kawaii sounds, all made here in code. Gentle on purpose: a soft top end, a little echo,
+   and every sound far quieter than the songs. Nothing plays until someone taps something. ---- */
+let master=null,boxBus=null,wasDone=false;
+function bus(){if(master)return master;const c=ctx(),lp=c.createBiquadFilter(),d=c.createDelay(1),fb=c.createGain(),wet=c.createGain(),dl=c.createBiquadFilter();
+ master=c.createGain();master.gain.value=.85;lp.type='lowpass';lp.frequency.value=6500;lp.Q.value=.4;master.connect(lp).connect(c.destination);
+ d.delayTime.value=.23;fb.gain.value=.28;wet.gain.value=.24;dl.type='lowpass';dl.frequency.value=3200;master.connect(d);d.connect(dl).connect(fb).connect(d);dl.connect(wet).connect(lp);return master}
+/* one music-box tine: a soft sine with a faint glassy overtone, a 6 ms fade-in so it never clicks */
+function tine(f,at,v,dur=1.2,dest=bus()){const c=ac;for(const[m,g,d]of[[1,1,1],[2,.16,.45],[3.98,.05,.14]]){const o=c.createOscillator(),a=c.createGain();o.type='sine';o.frequency.value=f*m;
+ a.gain.setValueAtTime(0,at);a.gain.linearRampToValueAtTime(v*g,at+.006);a.gain.exponentialRampToValueAtTime(.0001,at+dur*d);o.connect(a).connect(dest);o.start(at);o.stop(at+dur*d+.05)}}
+const play8=(fn)=>{try{ctx();bus();fn(ac.currentTime+.02)}catch{}};
+/* star burst: 8 tiny bells running upward, then a little shimmer. About one second */
+const sparkle=()=>play8(t=>{[1046.5,1174.7,1318.5,1568,1760,2093,2349.3,2637].forEach((f,i)=>tine(f,t+i*.055,.05-i*.002,.75));
+ [3136,3520,2793.8,3951,3136,3520,4186,3520].forEach((f,i)=>tine(f,t+.48+i*.06,.016*(1-i/9),.45))});
+/* adding a sticker: one very quiet ting */
+const ting=()=>{if(!on)play8(t=>tine(2637,t,.022,.55))};
+/* strip finished: a small happy twinkle */
+const yay=()=>{if(!on)play8(t=>[1318.5,1568,2093,2637,3136].forEach((f,i)=>tine(f,t+i*.085,.034-i*.003,.8)))};
+/* songs without an mp3: a music-box loop. Each song gets its own original little tune, built from
+   its own key, tempo and seed by a few rules (major scale, mostly small steps, phrases that rest on
+   sweet notes), so it is the same every visit and not based on any real song */
+const BOX=[{key:523.25,t:.30,seed:11},{key:587.33,t:.27,seed:23},{key:466.16,t:.33,seed:37},{key:659.25,t:.29,seed:41},{key:698.46,t:.31,seed:53}],PATS=[];
+function pattern(i){if(PATS[i])return PATS[i];const B=BOX[i%BOX.length];let x=B.seed;const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648};
+ const SC=[0,2,4,5,7,9,11,12,14,16],chords=[[0,2,4],[3,5,7],[4,6,8],[0,2,4]],near=(d,ch)=>ch.reduce((a,b)=>Math.abs(b-d)<Math.abs(a-d)?b:a);
+ const phrase=(start,end,keep)=>{const out=keep?keep.slice(0,8):[];let d=keep?keep.filter(v=>v!=null).pop()??start:start;
+  for(let s=out.length;s<16;s++){const bar=(s>>3)+(end===0?2:0),strong=s%4===0;
+   if(s===12){d=end;out.push(d);continue}if(s>12){out.push(null);continue}
+   if(!strong&&rnd()<.42){out.push(null);continue}
+   d=Math.max(0,Math.min(7,d+[-2,-1,-1,1,1,2,0,3][rnd()*8|0]));if(strong){d=near(d,chords[bar%4]);if(d===3||d===6)d--}out.push(d)}return out};
+ const A=phrase(rnd()<.5?2:4,4),A2=phrase(2,0,A),mel=[...A,...A2].map(d=>d==null?null:SC[d]);
+ const bass=[];for(let s=0;s<32;s++){const ch=chords[(s>>3)%4];bass.push(s%8===0?SC[ch[0]]:s%8===4?SC[ch[2]%7]:null)}
+ return PATS[i]={n:mel,b:bass,key:B.key,t:B.t}}
+function box(){const P=pattern(cur);while(nextN<ac.currentTime+.3){const i=step%P.n.length,m=P.n[i],b=P.b[i],hum=(Math.sin(step*12.9898)*43758%1)*.012;
+ if(m!=null)tine(P.key*2**(m/12),nextN+Math.abs(hum),.05+(i%8===0?.012:0),1.5,boxBus);
+ if(b!=null)tine(P.key/2*2**(b/12),nextN,.03,1.9,boxBus);step++;nextN+=P.t}}
+const boxLen=()=>{const P=pattern(cur);return P.n.length*P.t*3};
 const T=()=>S.songs[cur];
 
 /* the platter: eases up to speed, and slows to a stop */
@@ -297,13 +350,13 @@ function show(){document.querySelectorAll('#songs button').forEach((b,i)=>b.setA
  $('pp').textContent=on?'Pause':'Play';$('mini').textContent=on?'Pause '+T().name:'Play';$('mini').setAttribute('aria-label',(on?'Pause ':'Play ')+T().name);lock()}
 function startAudio(){const my=seq;clearInterval(tick);
  if(T().file){if(!au.src.endsWith(encodeURI(T().file)))au.src=T().file;au.play().catch(()=>{if(my!==seq||!on)return;on=false;spinT=0;arm(false);$('note').textContent='This song would not play.';show()})}
- else{ctx();nextN=ac.currentTime+.05;spinT=1;$('note').textContent='Placeholder chimes. The real recording goes here.'}
- tick=setInterval(()=>{if(T().file){pos=au.duration?au.currentTime/au.duration:0}else{chimes();pos+=.1/LEN;if(pos>=1)return pick(cur+1,true)}$('seek').value=pos*1000;setArm()},100)}
+ else{bus();boxBus=ac.createGain();boxBus.gain.value=1.8;boxBus.connect(master);nextN=ac.currentTime+.05;step=0;spinT=1}
+ tick=setInterval(()=>{if(T().file){pos=au.duration?au.currentTime/au.duration:0}else{box();pos+=.1/boxLen();if(pos>=1)return pick(cur+1,true)}$('seek').value=pos*1000;setArm()},100)}
 let selfPause=false;
 au.onplaying=()=>{if(on)spinT=1;pstate()};au.onwaiting=()=>{spinT=0};
 /* if the phone pauses the music itself (lock screen, headphones), stop the record and lift the arm too */
 au.onpause=()=>{spinT=0;if(selfPause){selfPause=false;return}if(on&&!au.ended)stop()};
-function halt(){on=false;clearInterval(tick);if(!au.paused){selfPause=true;au.pause()}spinT=0}
+function halt(){on=false;clearInterval(tick);if(!au.paused){selfPause=true;au.pause()}spinT=0;if(boxBus){boxBus.gain.setTargetAtTime(0,ac.currentTime,.06);const b=boxBus;setTimeout(()=>b.disconnect(),900);boxBus=null}}
 async function play(){const my=++seq;on=true;$('note').textContent='';show();await arm(true);if(my===seq)startAudio()}
 function stop(){++seq;halt();show();arm(false)}
 async function pick(i,go){const my=++seq,resume=go||on;halt();cur=(i+S.songs.length)%S.songs.length;pos=0;step=0;$('seek').value=0;on=resume;$('note').textContent='';show();
@@ -323,6 +376,7 @@ S.songs.forEach((s,i)=>{const b=$('song'+i);b.querySelector('.t').textContent=s.
 S.songs.forEach(s=>{new Image().src=s.photo});
 $('pp').onclick=$('mini').onclick=()=>on?stop():play();
 $('seek').oninput=e=>{pos=e.target.value/1000;if(T().file&&au.duration)au.currentTime=pos*au.duration;setArm()};
+{const n=String(S.songsNote||'').trim();$('soon').textContent=n;$('soon').hidden=!n||S.songs.every(s=>s.file)}
 $('title').textContent=S.title;if(/^https:\/\//.test(S.listenLink)){$('out').href=S.listenLink;$('out').hidden=false}
 $('art').src=T().photo;show();
 
@@ -370,7 +424,7 @@ function draw(mark=true){backing();
  c.fillStyle=deco==='film'?'#e8a04a':'#3a0a0d';fit(S.stripLine,1760,50,'Pen, cursive');
  for(const s of put)sticker(s,mark&&s===sel);
  const full=dev.length===4&&dev.every(Boolean);$('save').disabled=!full||busy;if(!quiet)album.strip(full&&!busy);$('redo').hidden=!full||busy;$('tools').hidden=!sel;
- if(!quiet){ver++;prepared=null;clearTimeout(prepT);if(full&&!busy)prepT=setTimeout(prep,250)}}
+ if(!quiet){const done=full&&!busy;if(done&&!wasDone&&ac)yay();wasDone=done;ver++;prepared=null;clearTimeout(prepT);if(full&&!busy)prepT=setTimeout(prep,250)}}
 function grab(s,w,h,flip){const d=document.createElement('canvas');d.width=PW;d.height=PH;const g=d.getContext('2d'),k=Math.max(PW/w,PH/h);if(flip){g.translate(PW,0);g.scale(-1,1)}g.drawImage(s,(PW-w*k)/2,(PH-h*k)/2,w*k,h*k);return d}
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 async function cam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});$('cam').srcObject=stream;await $('cam').play();say('');$('go').textContent='Take four photos'}
@@ -390,7 +444,7 @@ const nice=k=>k.replace(/-/g,' ');
 function add(k){const n=put.length,tape=isTape(k);
  const s=tape?{k,tape,x:[150,450,300,140,460][n%5],y:[70,450,840,1220,1560][n%5]+(n/5|0)*60,s:SIZES.t[0],r:(n%2?1:-1)*(.15+Math.random()*.3)}
   :{k,tape,x:n%2?500:105,y:120+(n*387+(n/4|0)*130)%1480,s:SIZES.s[1],r:(Math.random()-.5)*.4};
- put.push(s);sel=s;$('hint').textContent=HINT;draw()}
+ put.push(s);sel=s;$('hint').textContent=HINT;ting();draw()}
 function picker(id,list){for(const k of list){const b=document.createElement('button');b.setAttribute('aria-label','Add '+nice(k)+(isTape(k)?'':' sticker'));const m=document.createElement('img');m.src='stickers/'+k+'.png';m.alt='';b.append(m);b.onclick=()=>add(k);$(id).append(b)}}
 picker('stick',STICKERS);picker('tapes',TAPES);
 const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*1800/r.height]};
