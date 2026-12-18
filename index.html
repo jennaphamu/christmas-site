@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>daydreaming december</title>
-<meta name="claude:search" content="daydreaming december: a scrapbook Christmas album site by jen. Tap a red star that bursts into stickers, see a taped-in baby photo, play five songs on a vintage record player, and make a photo strip with stickers and washi tape.">
-<meta name="description" content="tap the star. five christmas songs and a photobooth, from jen.">
-<meta property="og:title" content="daydreaming december"><meta property="og:description" content="tap the star. five christmas songs and a photobooth, from jen.">
+<meta name="claude:search" content="daydreaming december: a scrapbook Christmas album site by jenna &amp; friends. Tap a red star that bursts into stickers, see a taped-in baby photo, play five songs on a vintage record player, read a folded letter, make a photo strip with stickers and washi tape, and share it to an album.">
+<meta name="description" content="five christmas songs and a photobooth. tap the star.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="daydreaming december"><meta property="og:url" content="https://uphealthmovement.com/">
+<meta property="og:title" content="daydreaming december"><meta property="og:description" content="five christmas songs and a photobooth. tap the star.">
+<meta property="og:image" content="https://uphealthmovement.com/photos/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A baby photo in a film frame taped onto cream paper, with daydreaming december, by jenna &amp; friends, handwritten beside it">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://uphealthmovement.com/photos/preview.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/nanum-pen.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -167,6 +171,23 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:800;font-size:14px;paddi
 #save{background:var(--red);color:var(--cream)}
 .tools{display:flex;gap:8px}.tools button{flex:1;background:var(--cream);padding:0 8px}
 #redo{display:flex;gap:6px;align-items:center;justify-content:center;font-size:14px;font-weight:800}#redo button{width:42px;min-height:42px;padding:0}
+#postForm{display:grid;gap:6px;text-align:left}#postForm label{font-weight:800;font-size:14px}.opt{font-weight:500;color:#7a5a50}
+#postForm input:not([type=checkbox]),#postForm textarea,#delLink{width:100%;font:500 16px Sch,system-ui,sans-serif;padding:8px 10px;border:1.5px solid #d9c2a0;border-radius:4px;background:#fffdf7;color:var(--ink);resize:none}
+.side .fine{margin:0;font-size:13px;text-align:left;color:#6f4f45}.side .count{justify-self:end;margin-top:-4px}.side .err{color:var(--red);font-weight:800;min-height:0}
+#postForm .check{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-weight:500;font-size:13px;margin-top:4px}.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red)}
+#postForm .row{display:flex;gap:8px;margin-top:6px}#postForm .row button{flex:1;padding:0 8px}
+#posted{display:grid;gap:8px}.side .sent{font-size:40px;line-height:1;color:var(--red);text-align:center;margin:4px 0}
+#album{padding:clamp(44px,6vw,72px) 0}#album h2{font-size:clamp(56px,6.5vw,70px);line-height:.9;color:var(--red);text-align:center;margin:0 0 34px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:40px 22px;max-width:1000px;margin:auto}
+.board figure{position:relative;margin:0;background:#fffdf7;padding:8px 8px 10px;box-shadow:3px 7px 14px #3a0a0d26;transform:rotate(var(--r))}
+.board .s{display:block;width:100%;aspect-ratio:1/3;object-fit:cover;background:#efe3cc}
+.board .tp{position:absolute;left:50%;top:-14px;width:66%;height:auto;transform:translateX(-50%) rotate(var(--t));pointer-events:none}
+.board figcaption{margin-top:6px;text-align:center;font:400 26px/1.05 Pen,cursive;color:var(--red);overflow-wrap:anywhere}.board figcaption span{display:block;font-size:20px;color:var(--ink)}
+.foot{text-align:center;padding:8px 20px 30px}#tell{min-height:40px;padding:0 16px;font-size:14px;background:var(--cream)}
+#keep{position:fixed;inset:0;z-index:20;background:#1b1414f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+#keep img{max-width:92vw;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#keep p{margin:0;color:var(--cream);font-size:34px;line-height:1}
+#keep button{color:var(--cream);background:none}
 @media(max-width:760px){.set{grid-template-columns:minmax(0,1fr)}.side{width:min(300px,100%);margin:auto}.card{padding:14px}}
 </style>
 <section id="photobooth" aria-label="Photobooth"><div class="wrap"><div class="set">
@@ -184,10 +205,23 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:800;font-size:14px;paddi
   <p id="hint">Add stickers, then drag them around</p>
   <div class="tools" id="tools" hidden><button id="turnS">Turn</button><button id="drop">Remove</button></div>
   <div id="redo" hidden>Retake</div>
-  <button id="save" disabled>Save strip</button><button id="share" hidden>Share strip</button></div>
+  <button id="save" disabled>Save strip</button>
+  <button id="post" hidden>add to the shared album</button>
+  <form id="postForm" hidden novalidate>
+   <label for="pName">first name</label><input id="pName" maxlength="24" autocomplete="given-name" required>
+   <label for="pMsg">a short message <span class="opt">(optional)</span></label><textarea id="pMsg" maxlength="80" rows="2"></textarea><span id="pCount" class="fine count">0/80</span>
+   <p class="fine">jenna will see this first. if she approves it, anyone can see it.</p>
+   <label class="check"><input type="checkbox" id="pOk" required><span>by ticking this box, everyone in this photo is okay with it being shared in a public album (under 18? ask a parent first)</span></label>
+   <div class="row"><button class="solid" id="pSend">send to jenna</button><button type="button" id="pCancel">cancel</button></div>
+   <p id="pErr" class="fine err" role="alert"></p>
+  </form>
+  <div id="posted" hidden role="status"><p class="pen sent">sent to jenna xoxo</p><p class="fine">your private link to delete this strip later. keep it somewhere safe:</p><input id="delLink" readonly aria-label="Your private delete link"><button type="button" id="copyDel">copy link</button></div></div>
 </div></div></section>
+<section id="album" aria-labelledby="albumT" hidden><div class="wrap"><h2 id="albumT" class="pen">shared album</h2><div class="board" id="board"></div></div></section>
+<footer class="foot"><button id="tell" aria-live="polite">send to a friend</button></footer>
 <div class="ribbon" aria-hidden="true"></div>
 </div>
+<div id="keep" role="dialog" aria-modal="true" aria-labelledby="keepT" hidden><img id="keepImg" alt="Your finished photo strip"><p id="keepT" class="pen">press and hold to save</p><button id="keepX">Close</button></div>
 
 <script src="settings.js" charset="utf-8"></script>
 <script>
@@ -260,19 +294,30 @@ function arm(d){if(armDown===d)return Promise.resolve();armDown=d;setArm();retur
 async function swap(){const a=$('art');if(a.getAttribute('src')===T().photo)return;a.style.opacity=0;await wait(calm?0:230);a.src=T().photo;await Promise.race([a.decode().catch(()=>{}),wait(900)]);a.style.opacity=1}
 
 function show(){document.querySelectorAll('#songs button').forEach((b,i)=>b.setAttribute('aria-current',i===cur));
- $('pp').textContent=on?'Pause':'Play';$('mini').textContent=on?'Pause '+T().name:'Play';$('mini').setAttribute('aria-label',(on?'Pause ':'Play ')+T().name)}
+ $('pp').textContent=on?'Pause':'Play';$('mini').textContent=on?'Pause '+T().name:'Play';$('mini').setAttribute('aria-label',(on?'Pause ':'Play ')+T().name);lock()}
 function startAudio(){const my=seq;clearInterval(tick);
  if(T().file){if(!au.src.endsWith(encodeURI(T().file)))au.src=T().file;au.play().catch(()=>{if(my!==seq||!on)return;on=false;spinT=0;arm(false);$('note').textContent='This song would not play.';show()})}
  else{ctx();nextN=ac.currentTime+.05;spinT=1;$('note').textContent='Placeholder chimes. The real recording goes here.'}
  tick=setInterval(()=>{if(T().file){pos=au.duration?au.currentTime/au.duration:0}else{chimes();pos+=.1/LEN;if(pos>=1)return pick(cur+1,true)}$('seek').value=pos*1000;setArm()},100)}
-au.onplaying=()=>{if(on)spinT=1};au.onwaiting=au.onpause=()=>{spinT=0};
-function halt(){on=false;clearInterval(tick);au.pause();spinT=0}
+let selfPause=false;
+au.onplaying=()=>{if(on)spinT=1;pstate()};au.onwaiting=()=>{spinT=0};
+/* if the phone pauses the music itself (lock screen, headphones), stop the record and lift the arm too */
+au.onpause=()=>{spinT=0;if(selfPause){selfPause=false;return}if(on&&!au.ended)stop()};
+function halt(){on=false;clearInterval(tick);if(!au.paused){selfPause=true;au.pause()}spinT=0}
 async function play(){const my=++seq;on=true;$('note').textContent='';show();await arm(true);if(my===seq)startAudio()}
 function stop(){++seq;halt();show();arm(false)}
 async function pick(i,go){const my=++seq,resume=go||on;halt();cur=(i+S.songs.length)%S.songs.length;pos=0;step=0;$('seek').value=0;on=resume;$('note').textContent='';show();
  await arm(false);if(my!==seq)return;await swap();if(my!==seq)return;
  if(resume){await arm(true);if(my===seq)startAudio()}}
 au.onended=()=>pick(cur+1,true);
+/* lock screen: song name, artist and cover photo, with play, pause, next and previous */
+const ms=navigator.mediaSession;let lockSong=-1;
+function lock(){if(!ms)return;try{if(lockSong!==cur&&window.MediaMetadata){lockSong=cur;ms.metadata=new MediaMetadata({title:T().name,artist:S.artist||'jenna & friends',album:S.title,artwork:[{src:new URL(T().photo,location.href).href,sizes:'1080x1080',type:'image/jpeg'}]})}ms.playbackState=on?'playing':'paused'}catch{}}
+function pstate(){try{if(ms?.setPositionState&&au.duration&&isFinite(au.duration))ms.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch{}}
+if(ms){const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch{}};h('play',()=>{if(!on)play()});h('pause',()=>{if(on)stop()});h('stop',()=>{if(on)stop()});
+ h('nexttrack',()=>pick(cur+1,true));h('previoustrack',()=>pick(cur-1,true));
+ h('seekto',d=>{if(T().file&&au.duration&&d.seekTime!=null){au.currentTime=d.seekTime;pos=au.currentTime/au.duration;$('seek').value=pos*1000;setArm();pstate()}})}
+au.ondurationchange=au.onseeked=pstate;
 $('songs').innerHTML=S.songs.map((s,i)=>`<li><button id="song${i}"><span class="n">${i+1}.</span><span class="t"></span><img class="mk" src="stickers/star-red.png" alt=""></button></li>`).join('');
 S.songs.forEach((s,i)=>{const b=$('song'+i);b.querySelector('.t').textContent=s.name;b.onclick=()=>i===cur?(on?stop():play()):pick(i,true)});
 S.songs.forEach(s=>{new Image().src=s.photo});
@@ -298,7 +343,7 @@ $('letter').onkeydown=e=>{if(e.key==='Escape'&&!body.hidden){letter(false);fold.
 /* ---- photobooth ---- */
 const films={flash:'party flash',warm:'golden hour',mono:'black & white',plain:'just as it is'},css={flash:'contrast(1.2) saturate(1.15) brightness(1.06)',warm:'sepia(.35) saturate(1.3)',mono:'grayscale(1) contrast(1.2)',plain:'none'};
 const decos={ging:'Gingham',dots:'Polka dot',paper:'Cream paper',film:'Film roll'};
-const PW=500,PH=375,X=50,Y=50,G=12;let film='flash',deco='ging',shots=[,,,,].fill(null),dev=[],stream=null,busy=false,slot=null,put=[],sel=null;
+const PW=500,PH=375,X=50,Y=50,G=12;let ver=0,prepT=0,prepared=null,quiet=false;const album={strip(){}};let film='flash',deco='ging',shots=[,,,,].fill(null),dev=[],stream=null,busy=false,slot=null,put=[],sel=null;
 const cv=$('out2'),c=cv.getContext('2d'),RED='#b9101f',CREAM='#fcf6e8';
 function develop(s){const d=document.createElement('canvas');d.width=PW;d.height=PH;const g=d.getContext('2d');g.drawImage(s,0,0);if(film==='plain')return d;const m=g.getImageData(0,0,PW,PH),a=m.data;
  for(let i=0;i<a.length;i+=4){let r=a[i],q=a[i+1],b=a[i+2];const l=.3*r+.59*q+.11*b,n=(Math.random()-.5)*18;
@@ -324,7 +369,8 @@ function draw(mark=true){backing();
  c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=deco==='film'?'#f4ead6':RED;fit(S.title,1708,96,'Pen, cursive');
  c.fillStyle=deco==='film'?'#e8a04a':'#3a0a0d';fit(S.stripLine,1760,50,'Pen, cursive');
  for(const s of put)sticker(s,mark&&s===sel);
- const full=dev.length===4&&dev.every(Boolean);$('save').disabled=$('share').disabled=!full||busy;$('redo').hidden=!full||busy;$('tools').hidden=!sel}
+ const full=dev.length===4&&dev.every(Boolean);$('save').disabled=!full||busy;if(!quiet)album.strip(full&&!busy);$('redo').hidden=!full||busy;$('tools').hidden=!sel;
+ if(!quiet){ver++;prepared=null;clearTimeout(prepT);if(full&&!busy)prepT=setTimeout(prep,250)}}
 function grab(s,w,h,flip){const d=document.createElement('canvas');d.width=PW;d.height=PH;const g=d.getContext('2d'),k=Math.max(PW/w,PH/h);if(flip){g.translate(PW,0);g.scale(-1,1)}g.drawImage(s,(PW-w*k)/2,(PH-h*k)/2,w*k,h*k);return d}
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 async function cam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});$('cam').srcObject=stream;await $('cam').play();say('');$('go').textContent='Take four photos'}
@@ -364,11 +410,68 @@ $('turnS').onclick=()=>{if(sel){sel.r+=Math.PI/12;draw()}};$('drop').onclick=()=
 function group(id,o,get,set){$(id).innerHTML=Object.keys(o).map(k=>`<button id="${id}-${k}" data-k="${k}" aria-pressed="${k===get()}">${o[k]}</button>`).join('');$(id).onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;set(k);for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===k);$('cam').style.filter=css[film];draw()}}
 group('film',films,()=>film,k=>{film=k;redevelop()});group('deco',decos,()=>deco,k=>deco=k);$('cam').style.filter=css[film];
 /* save and share: the saved picture never shows the dashed selection box */
-const blob=()=>{draw(false);const p=new Promise(r=>cv.toBlob(r,'image/png'));draw();return p},NAME='daydreaming-december-strip.png';let dl=null;window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
-$('save').onclick=async()=>{const b=await blob();if(window.claude?.use){try{if(!dl)throw 0;await dl.save({filename:NAME,data:b})}catch{$('hint').textContent='Not saved. Try again.'}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=NAME;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-try{$('share').hidden=!(self===top&&navigator.canShare?.({files:[new File([''],NAME,{type:'image/png'})]}))}catch{}
-$('share').onclick=async()=>{try{await navigator.share({files:[new File([await blob()],NAME,{type:'image/png'})]})}catch{}};
+/* The finished picture is prepared ahead of time, so tapping Save can open the share menu at once:
+   iPhones refuse the share menu if anything is awaited between the tap and the call. */
+const NAME='daydreaming xmas xoxo.png',PHONE=matchMedia('(hover:none) and (pointer:coarse)').matches;let dl=null;
+function bare(fn){quiet=true;try{draw(false);return fn()}finally{draw();quiet=false}}
+function prep(){const v=ver;bare(()=>cv.toBlob(b=>{if(b&&v===ver)prepared={v,file:new File([b],NAME,{type:'image/png'})}},'image/png'))}
+function fileNow(){if(prepared&&prepared.v===ver)return prepared.file;   /* rare: tapped right after a change, so build it now, synchronously */
+ const u=bare(()=>cv.toDataURL('image/png')),bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+ prepared={v:ver,file:new File([a],NAME,{type:'image/png'})};return prepared.file}
+let keepUrl='';
+function keep(file){URL.revokeObjectURL(keepUrl);keepUrl=URL.createObjectURL(file);$('keepImg').src=keepUrl;$('keep').hidden=false;document.body.classList.add('shut');$('keepX').focus()}
+function unkeep(){$('keep').hidden=true;document.body.classList.remove('shut');$('save').focus()}
+$('keepX').onclick=unkeep;$('keep').onkeydown=e=>{if(e.key==='Escape')unkeep();if(e.key==='Tab'){e.preventDefault();$('keepX').focus()}};
+function download(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=NAME;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+$('save').onclick=()=>{if($('save').disabled)return;const file=fileNow();
+ if(window.claude?.use){(dl?dl.save({filename:NAME,data:file}):Promise.reject()).catch(()=>{$('hint').textContent='Not saved. Try again.'});return}
+ if(!PHONE)return download(file);
+ let can=false;try{can=!!navigator.share&&navigator.canShare?.({files:[file]})}catch{}
+ if(!can)return keep(file);   /* e.g. Instagram's browser: show it full screen to press and hold */
+ navigator.share({files:[file]}).catch(e=>{if(e.name!=='AbortError')keep(file)})};
 addEventListener('pagehide',()=>stream?.getTracks().forEach(t=>t.stop()));
+/* ---- send to a friend: the share menu on phones, copy the link on computers ---- */
+$('tell').onclick=async()=>{const b=$('tell'),url=S.shareUrl||'https://uphealthmovement.com',say=t=>{b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='send to a friend',2200)};
+ if(PHONE&&navigator.share){try{await navigator.share({title:S.title,url})}catch{}return}
+ try{await navigator.clipboard.writeText(url);say('copied!')}catch{const t=document.createElement('textarea');t.value=url;t.readOnly=true;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();say(ok?'copied!':url)}};
+
+/* ---- shared album. Optional: if albumApi is empty or the album is down, nothing else is affected ---- */
+try{(()=>{const API=String(S.albumApi||'').trim().replace(/\/+$/,'');if(!/^https?:\/\//.test(API))return;
+ const ID=/^[A-Za-z0-9_-]{22}$/,timeout=ms=>AbortSignal.timeout?AbortSignal.timeout(ms):undefined;let posted='',open=false,uid=0;
+ /* what the strip looks like: photos, design and stickers. The button returns only when this changes */
+ const sig=()=>[deco,dev.map(d=>d?(d.__id||(d.__id=++uid)):0).join(),put.map(q=>[q.k,q.x|0,q.y|0,q.s,q.r.toFixed(3)].join()).join(';')].join('|');
+ const showPost=on=>{const same=posted===sig();$('post').hidden=!on||open||same;if(!same)$('posted').hidden=true};
+ album.strip=full=>{if(!full&&open){open=false;$('postForm').hidden=true}showPost(full)};
+ $('post').onclick=()=>{open=true;$('post').hidden=true;$('posted').hidden=true;$('postForm').hidden=false;$('pErr').textContent='';$('pName').focus()};
+ $('pCancel').onclick=()=>{open=false;$('postForm').hidden=true;showPost(!$('save').disabled);$('post').focus()};
+ $('pMsg').oninput=()=>{$('pCount').textContent=[...$('pMsg').value].length+'/80'};
+ /* a JPG under 350 KB: try full size first, then smaller and softer until it fits */
+ async function jpeg(){const src=bare(()=>{const d=document.createElement('canvas');d.width=600;d.height=1800;d.getContext('2d').drawImage(cv,0,0);return d});
+  for(const[k,q]of[[1,.86],[1,.76],[.8,.78],[.66,.74],[.5,.7]]){const d=document.createElement('canvas');d.width=600*k;d.height=1800*k;const g=d.getContext('2d');g.drawImage(src,0,0,d.width,d.height);
+   const b=await new Promise(r=>d.toBlob(r,'image/jpeg',q));if(b&&b.size<340*1024)return b}throw new Error('too big')}
+ $('postForm').onsubmit=async e=>{e.preventDefault();const name=$('pName').value.trim(),err=t=>{$('pErr').textContent=t};
+  if(!name){err('add your first name');return $('pName').focus()}if(!$('pOk').checked){err('please tick the box first');return $('pOk').focus()}
+  $('pSend').disabled=true;$('pSend').textContent='sending…';err('');const v=sig();
+  try{const fd=new FormData();fd.append('name',name);fd.append('msg',$('pMsg').value.trim());fd.append('consent','yes');fd.append('image',await jpeg(),'strip.jpg');
+   const r=await fetch(API+'/strips',{method:'POST',body:fd,signal:timeout(20000)}),d=await r.json().catch(()=>({}));
+   if(!r.ok||!d.deleteUrl)throw new Error(d.error||'');
+   posted=v;open=false;$('postForm').hidden=true;$('delLink').value=d.deleteUrl;$('copyDel').textContent='copy link';$('posted').hidden=false;$('pMsg').value='';$('pCount').textContent='0/80';$('pOk').checked=false;$('posted').focus?.()}
+  catch(x){err(x.message&&x.name!=='TypeError'&&x.name!=='TimeoutError'&&x.name!=='AbortError'?x.message:"the album isn't reachable right now. your strip is still here to save.")}
+  finally{$('pSend').disabled=false;$('pSend').textContent='send to jenna'}};
+ $('copyDel').onclick=()=>{const t=$('delLink').value;(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>{$('copyDel').textContent='copied'}).catch(()=>{$('delLink').select()})};
+ /* approved strips, newest first, from one small cached index */
+ async function load(){try{const r=await fetch(API+'/album',{signal:timeout(8000)});if(!r.ok)return;const{strips}=await r.json();if(!Array.isArray(strips))return;
+  const list=strips.filter(s=>s&&ID.test(s.id)&&typeof s.name==='string').sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,60);if(!list.length)return;
+  const board=$('board');board.replaceChildren(...list.map((s,i)=>{const f=document.createElement('figure');let h=0;for(const ch of s.id)h=(h*31+ch.charCodeAt(0))>>>0;
+   f.style.setProperty('--r',((h%7)-3)*.8+'deg');f.style.setProperty('--t',((h>>3)%9-4)+'deg');
+   const tp=document.createElement('img');tp.className='tp';tp.alt='';tp.src='stickers/'+TAPES[h%TAPES.length]+'.png';
+   const im=document.createElement('img');im.className='s';im.loading='lazy';im.alt='Photo strip from '+s.name;im.src=API+'/img/'+s.id;
+   im.onerror=()=>{f.remove();if(!board.children.length)$('album').hidden=true};
+   const cap=document.createElement('figcaption');cap.textContent=s.name;if(typeof s.msg==='string'&&s.msg){const m=document.createElement('span');m.textContent=s.msg;cap.append(m)}
+   f.append(tp,im,cap);return f}));$('album').hidden=false}catch{}}
+ (window.requestIdleCallback||setTimeout)(load,{timeout:3000});
+})()}catch{}
+
 draw();Promise.all([document.fonts.load('60px Pen'),document.fonts.load('20px Sch'),ready]).then(()=>draw()).catch(()=>{});
 addEventListener('load',()=>draw());
 }

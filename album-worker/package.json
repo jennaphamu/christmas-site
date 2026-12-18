@@ -1,0 +1,12 @@
+{
+  "name": "daydreaming-album",
+  "private": true,
+  "description": "Shared photo-strip album for daydreaming december (Cloudflare Worker + KV)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

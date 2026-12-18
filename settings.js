@@ -3,9 +3,11 @@
 const SETTINGS = {
   title: "daydreaming december",  // your album title
   byline: "by jenna & friends",   // small line under the title by the baby photo
-  artist: "jen",                  // the name people see
+  artist: "jenna & friends",      // shown with the song on the phone's lock screen
+  shareUrl: "https://uphealthmovement.com",  // the link the "send to a friend" button shares
   stripLine: "from jenna xoxo",   // small line at the bottom of each photo strip
   listenLink: "",                 // Spotify or Apple Music link. Empty hides the button
+  albumApi: "https://daydreaming-album.jennaphamu.workers.dev",  // the shared album's Worker address (https://….workers.dev). Empty turns the album off
 
   // the folded letter between the record player and the photobooth.
   // Line breaks are kept exactly as typed between the backticks.

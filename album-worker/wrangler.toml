@@ -1,0 +1,37 @@
+# Shared album for daydreaming december.
+# The site stays on GitHub Pages; this Worker runs at its own workers.dev address,
+# so no DNS records are involved.
+name = "daydreaming-album"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[vars]
+# Only pages from these addresses may post strips.
+ALLOWED_ORIGINS = "https://uphealthmovement.com,https://www.uphealthmovement.com,https://jennaphamu.github.io"
+# Most new strips accepted per day across everyone (protects the free plan's 1,000 writes a day).
+DAILY_POST_CAP = "150"
+
+# ADMIN_PASSWORD is NOT here. It is a Cloudflare secret, set with:
+#   npx wrangler secret put ADMIN_PASSWORD
+
+[[kv_namespaces]]
+binding = "ALBUM"
+id = "2d1c0e90d71142fc95d30b357c2b6ad3"
+
+# Cloudflare's built-in rate limiter. Counters live inside Cloudflare, not in KV,
+# so no IP address is ever stored with a strip.
+[[ratelimits]]
+name = "POST_LIMIT"
+namespace_id = "2401"
+simple = { limit = 3, period = 60 }    # 3 posts a minute from one visitor
+
+[[ratelimits]]
+name = "LOGIN_LIMIT"
+namespace_id = "2402"
+simple = { limit = 5, period = 60 }    # 5 password tries a minute
+
+[[ratelimits]]
+name = "DELETE_LIMIT"
+namespace_id = "2403"
+simple = { limit = 10, period = 60 }   # 10 delete-link tries a minute
