@@ -1,17 +1,46 @@
 /* Everything you are likely to change is in this file.
    Change the words between the quote marks, save, and the site updates. */
 const SETTINGS = {
-  title: "Merry Christmas",   // your album title
-  artist: "Jen",              // the name people see
-  stripLine: "from Jen",      // small line at the bottom of each photo strip
-  listenLink: "",             // Spotify or Apple Music link. Empty hides the button
+  title: "daydreaming december",  // your album title
+  byline: "by jenna & friends",   // small line under the title by the baby photo
+  artist: "jen",                  // the name people see
+  stripLine: "from jenna xoxo",   // small line at the bottom of each photo strip
+  listenLink: "",                 // Spotify or Apple Music link. Empty hides the button
+
+  // the folded letter between the record player and the photobooth.
+  // Line breaks are kept exactly as typed between the backticks.
+  letterLabel: "a note from jenna",
+  letter: `This project has been a dream of mine since undergrad. I guess I tucked it away to focus on school and life…
+
+But that dream came back to life on a drive home from UCLA, all because I wanted to prove my brother wrong. Btw, Josh, I didn't have to wait until next year to release a Christmas album. >.<
+
+Throughout this project, I learned how far a little courage and the support of friends can take me <33
+
+This album wouldn't have been possible without everyone who poured their time, love, and energy into bringing it to life.
+
+Made with immense love, a bit of xmas magic, and all for funsies!
+
+I hope you love listening to it as much as I loved making it.
+
+With love,
+Jenna ♡`,
+
+  // credits in small handwriting under the sign-off. Any line left empty is hidden.
+  credits: {
+    sungByLabel: "sung by",
+    sungBy: ["jenna", "matt", "christie", "karen", "kate", "angela", "dq", "zalli", "junnon", "christine", "trisha"],
+    producedBy: "produced by rob",
+    studio: "soundtek studios",
+    closing: "thank you for making this with me ♡"
+  },
+
   songs: [
     // file: put the mp3 in the songs folder, then write "songs/your-file.mp3"
     // photo: any square picture in the photos folder
-    { name: "Underneath the Tree", file: "songs/underneath-the-tree.mp3", photo: "photos/tree.jpg" },
-    { name: "Mistletoe",           file: "songs/mistletoe.mp3", photo: "photos/heart.jpg" },
-    { name: "Santa Baby",          file: "songs/santa-baby.mp3", photo: "photos/gold.jpg" },
-    { name: "Feliz Navidad",       file: "songs/feliz-navidad.mp3", photo: "photos/plaza.jpg" },
-    { name: "I'll Be Home",        file: "songs/ill-be-home.mp3", photo: "photos/studio.jpg" }
+    { name: "underneath the tree", file: "songs/underneath-the-tree.mp3", photo: "photos/1-underneath-the-tree.jpg" },
+    { name: "santa baby",          file: "songs/santa-baby.mp3",          photo: "photos/2-santa-baby.jpg" },
+    { name: "mistletoe",           file: "songs/mistletoe.mp3",           photo: "photos/3-mistletoe.jpg" },
+    { name: "i'll be home",        file: "songs/ill-be-home.mp3",         photo: "photos/4-ill-be-home.jpg" },
+    { name: "feliz navidad",       file: "songs/feliz-navidad.mp3",       photo: "photos/5-feliz-navidad.jpg" }
   ]
 };
