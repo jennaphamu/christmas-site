@@ -6,6 +6,7 @@ const SETTINGS = {
   artist: "jenna & friends",      // shown with the song on the phone's lock screen
   shareUrl: "https://uphealthmovement.com",  // the link the "send to a friend" button shares
   stripLine: "from jenna xoxo",   // small line at the bottom of each photo strip
+  songsVersion: "final-1",  // change this whenever you replace the song files, so visitors get the new ones instead of old saved copies
   songsNote: "songs coming soon",  // shown by the tracklist while any song has no mp3. Empty hides it
   listenLink: "",                 // Spotify or Apple Music link. Empty hides the button
   albumApi: "https://daydreaming-album.jennaphamu.workers.dev",  // the shared album's Worker address (https://….workers.dev). Empty turns the album off
@@ -40,10 +41,10 @@ Jenna ♡`,
   songs: [
     // file: put the mp3 in the songs folder, then write "songs/your-file.mp3"
     // photo: any square picture in the photos folder
-    { name: "underneath the tree", file: "", photo: "photos/1-underneath-the-tree.jpg" },
-    { name: "santa baby",          file: "",          photo: "photos/2-santa-baby.jpg" },
-    { name: "mistletoe",           file: "",           photo: "photos/3-mistletoe.jpg" },
-    { name: "i'll be home",        file: "",         photo: "photos/4-ill-be-home.jpg" },
-    { name: "feliz navidad",       file: "",       photo: "photos/5-feliz-navidad.jpg" }
+    { name: "underneath the tree", file: "songs/underneath-the-tree.mp3", start: 1.3, photo: "photos/1-underneath-the-tree.jpg" },
+    { name: "santa baby",          file: "songs/santa-baby.mp3",          photo: "photos/2-santa-baby.jpg" },
+    { name: "mistletoe",           file: "songs/mistletoe.mp3",           photo: "photos/3-mistletoe.jpg" },
+    { name: "i'll be home",        file: "songs/ill-be-home.mp3",         photo: "photos/4-ill-be-home.jpg" },
+    { name: "feliz navidad",       file: "songs/feliz-navidad.mp3",       photo: "photos/5-feliz-navidad.jpg" }
   ]
 };

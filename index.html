@@ -8,6 +8,7 @@
 <meta property="og:image" content="https://uphealthmovement.com/photos/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A baby photo in a film frame taped onto cream paper, with daydreaming december, by jenna &amp; friends, handwritten beside it">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://uphealthmovement.com/photos/preview.jpg">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/nanum-pen.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -32,7 +33,7 @@ button:disabled{opacity:.45;cursor:default}
    and bottom edges are trimmed off. A soft shadow underneath, like real ribbon lying on the page */
 .ribbon{position:relative;z-index:2;height:44px;background:url(stickers/ribbon-hearts-seamless.png) repeat-x 0 50%/92px 46.31px;box-shadow:0 3px 5px -1px #5c1a1a2e,0 1px 1.5px #5c1a1a1f}
 @media (max-width:600px){.ribbon{height:34px;background-size:72px 36.25px}#star{inset:34px 0}}
-.film{height:42px;background:linear-gradient(90deg,#efe4cc 0 13px,#0000 0) 4px 7px/26px 8px repeat-x,linear-gradient(90deg,#efe4cc 0 13px,#0000 0) 4px calc(100% - 7px)/26px 8px repeat-x,#1b1414}
+.film{height:42px;background:linear-gradient(90deg,#efe4cc 0 13px,#0000 0) 4px 7px/26px 8px repeat-x,linear-gradient(90deg,#efe4cc 0 13px,#0000 0) 4px calc(100% - 7px)/26px 8px repeat-x,var(--ox)}
 .solid{background:var(--red);color:var(--cream);border-color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body class="shut">
@@ -121,7 +122,7 @@ body.in .print{animation:settle 1.25s cubic-bezier(.2,.75,.25,1) both}
 <nav id="bar" aria-label="Sections"><div class="wrap"><a href="#listen">listen</a><a href="#photobooth">photobooth</a><button id="mini" aria-label="Play">Play</button></div></nav>
 
 <header id="hero"><div class="stage">
- <div class="print"><img src="photos/baby-film-frame.jpg" width="940" height="1024" alt="Jen as a baby in a red Christmas dress, on a strip of film"><img class="tape t1" src="stickers/tape-red-plaid.png" alt=""><img class="tape t2" src="stickers/tape-gingham.png" alt=""></div>
+ <div class="print"><img src="photos/baby-film-frame.jpg" width="760" height="828" alt="Jenna as a baby in a red Christmas dress, on a strip of film"><img class="tape t1" src="stickers/tape-red-plaid.png" alt=""><img class="tape t2" src="stickers/tape-gingham.png" alt=""></div>
 </div><h1 id="title" class="pen">daydreaming december</h1><p id="byline" class="pen"></p></header>
 <div class="film" aria-hidden="true"></div>
 
@@ -134,7 +135,7 @@ body.in .print{animation:settle 1.25s cubic-bezier(.2,.75,.25,1) both}
   <div class="pivot"></div><div class="rest"></div>
   <div id="arm" aria-hidden="true"><i class="wt"></i><i class="rod"></i><i class="hd"></i><i class="lift"></i><i class="tip"></i></div>
  </div></div>
- <div class="side-list"><img class="berry" src="stickers/strawberry.png" alt="">
+ <div class="side-list"><img class="berry" src="stickers/strawberry.png" alt="" loading="lazy">
   <ol id="songs" aria-label="Songs"></ol>
   <p id="soon" class="pen" hidden></p>
   <div class="keys"><button id="pp" class="solid">Play</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><a class="btn" id="out" target="_blank" rel="noopener" hidden>Stream it</a></div>
@@ -159,7 +160,7 @@ body.in .print{animation:settle 1.25s cubic-bezier(.2,.75,.25,1) both}
 #crSung .nm{white-space:nowrap}
 </style>
 <section id="letter" aria-label="A letter from Jenna"><div class="wrap"><div class="letter">
- <button id="fold" aria-expanded="false" aria-controls="letterBody"><img class="tape" src="stickers/tape-red-stars.png" alt=""><span id="foldLabel"></span><small>tap to open</small></button>
+ <button id="fold" aria-expanded="false" aria-controls="letterBody"><img class="tape" src="stickers/tape-red-stars.png" alt="" loading="lazy"><span id="foldLabel"></span><small>tap to open</small></button>
  <div id="letterBody" hidden><p id="letterText"></p><div id="credits"><p id="crSungLabel" class="lab"></p><p id="crSung"></p><p id="crProd" class="gap"></p><p id="crStudio"></p><p id="crClose" class="gap"></p></div></div>
 </div></div></section>
 
@@ -198,7 +199,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:800;font-size:14px;paddi
 #postForm input:not([type=checkbox]),#postForm textarea,#delLink{width:100%;font:500 16px Sch,system-ui,sans-serif;padding:8px 10px;border:1.5px solid #d9c2a0;border-radius:4px;background:#fffdf7;color:var(--ink);resize:none}
 .side .fine{margin:0;font-size:13px;text-align:left;color:#6f4f45}.side .count{justify-self:end;margin-top:-4px}.side .err{color:var(--red);font-weight:800;min-height:0}
 #postForm .check{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-weight:500;font-size:13px;margin-top:4px}.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red)}
-#postForm .row{display:flex;gap:8px;margin-top:6px}#postForm .row button{flex:1;padding:0 8px}
+#postForm .row{display:flex;gap:8px;margin-top:6px}#postForm .row button{flex:1;padding:0 8px;white-space:nowrap}#postForm .row #pSend{flex:1.5}
 #posted{display:grid;gap:8px}.side .sent{font-size:40px;line-height:1;color:var(--red);text-align:center;margin:4px 0}
 #album{padding:clamp(44px,6vw,72px) 0}#album h2{font-size:clamp(56px,6.5vw,70px);line-height:.9;color:var(--red);text-align:center;margin:0 0 34px}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:40px 22px;max-width:1000px;margin:auto}
@@ -206,6 +207,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:800;font-size:14px;paddi
 .board .s{display:block;width:100%;aspect-ratio:1/3;object-fit:cover;background:#efe3cc}
 .board .tp{position:absolute;left:50%;top:-14px;width:66%;height:auto;transform:translateX(-50%) rotate(var(--t));pointer-events:none}
 .board figcaption{margin-top:6px;text-align:center;font:400 26px/1.05 Pen,cursive;color:var(--red);overflow-wrap:anywhere}.board figcaption span{display:block;font-size:20px;color:var(--ink)}
+#photobooth h2,#photobooth button,#photobooth legend,#photobooth label,#hint,#msg,#pErr,#bar a,#bar button,#pp,#keep button{text-transform:lowercase}
 .foot{text-align:center;padding:8px 20px 30px}#tell{min-height:40px;padding:0 16px;font-size:14px;background:var(--cream)}
 #keep{position:fixed;inset:0;z-index:20;background:#1b1414f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
 #keep img{max-width:92vw;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
@@ -227,7 +229,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:800;font-size:14px;paddi
  <div class="side"><canvas id="out2" width="600" height="1800" tabindex="0" role="img" aria-label="Your photo strip" aria-describedby="hint"></canvas>
   <p id="hint">Add stickers, then drag them around</p>
   <div class="tools" id="tools" hidden><button id="turnS">Turn</button><button id="drop">Remove</button></div>
-  <div id="redo" hidden>Retake</div>
+  <div id="redo" hidden>retake</div>
   <button id="save" disabled>Save strip</button>
   <button id="post" hidden>add to the shared album</button>
   <form id="postForm" hidden novalidate>
@@ -257,7 +259,8 @@ const TAPES=['tape-gingham','tape-red-plaid','tape-green-plaid','tape-light-plai
 const IMG={};const load=(k,src='stickers/'+k+'.png')=>{const m=IMG[k]=new Image();return new Promise(r=>{m.onload=m.onerror=r;m.src=src})};
 const BURST=['star-red','star-pink','star-yellow','star-silver','star-doodle','star-doodle-solid','strawberry','tape-gingham','tape-red-stars','tape-holly'];
 const ready=Promise.all(BURST.map(k=>load(k)));
-[...STICKERS,...TAPES].forEach(k=>IMG[k]||load(k));load('paper','photos/paper.jpg');
+/* everything else loads after the star is tapped, while the visitor is looking at the hero */
+const later=()=>{Promise.all([...[...STICKERS,...TAPES].filter(k=>!IMG[k]).map(k=>load(k)),load('paper','photos/paper.jpg')]).then(()=>draw());S.songs.forEach(s=>{new Image().src=s.photo})};
 const isTape=k=>TAPES.includes(k);
 
 /* ---- the star: 20 facets, lit and turning, then thrown outward ---- */
@@ -311,14 +314,14 @@ async function enter(fast){if(burst)return;burst=performance.now();$('star').que
   for(let i=0;i<60;i++){const tape=i%10===9&&tapes.length,a=Math.random()*6.28,v=250+Math.random()*900,pool=tape?tapes:small;if(!pool.length)break;
    bits.push({x:W/2,y:H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-260,r:a,w:(Math.random()-.5)*(tape?4:8),s:tape?90+Math.random()*50:26+Math.random()*50,i:pool[i%pool.length]})}
   await wait(1150)}
- $('site').inert=false;document.body.classList.remove('shut');document.body.classList.add('in');$('intro').classList.add('gone');await wait(fast?0:550);alive=false;$('intro').hidden=true;
+ (window.requestIdleCallback||setTimeout)(later);$('site').inert=false;document.body.classList.remove('shut');document.body.classList.add('in');$('intro').classList.add('gone');await wait(fast?0:550);alive=false;$('intro').hidden=true;
  if(fast)document.querySelector(location.hash)?.scrollIntoView()}
 $('star').onclick=()=>enter(false);
 Promise.race([ready,wait(6000)]).then(()=>{$('star').disabled=false;$('star').querySelector('span').textContent='tap the star'});
 if(['#listen','#photobooth'].includes(location.hash))enter(true);
 
 /* ---- record player. Songs without a file play original placeholder chimes ---- */
-let ac,cur=0,on=false,pos=0,tick=0,nextN=0,step=0,seq=0,armDown=false;const au=new Audio();au.preload='metadata';
+let ac,cur=0,on=false,pos=0,tick=0,nextN=0,step=0,seq=0,armDown=false;const au=new Audio();au.preload='none';
 const ctx=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
 /* ---- kawaii sounds, all made here in code. Gentle on purpose: a soft top end, a little echo,
    and every sound far quieter than the songs. Nothing plays until someone taps something. ---- */
@@ -391,10 +394,14 @@ async function swap(){const a=$('art');if(a.getAttribute('src')===T().photo)retu
 
 function show(){document.querySelector('.deck').classList.toggle('on',on);document.querySelectorAll('#songs button').forEach((b,i)=>b.setAttribute('aria-current',i===cur));
  $('pp').textContent=on?'Pause':'Play';$('mini').textContent=on?'Pause '+T().name:'Play';$('mini').setAttribute('aria-label',(on?'Pause ':'Play ')+T().name);lock()}
+/* songs load only when played. The version tag makes browsers fetch new song files instead of old saved copies.
+   s0 is where a song starts (some have a little silence at the top); the seek bar runs from there to the end */
+const songUrl=()=>new URL(T().file+(S.songsVersion?'?v='+encodeURIComponent(S.songsVersion):''),location.href).href,s0=()=>+T().start||0;
+au.onloadedmetadata=()=>{if(au.currentTime<s0())au.currentTime=s0()};
 function startAudio(){const my=seq;clearInterval(tick);
- if(T().file){if(!au.src.endsWith(encodeURI(T().file)))au.src=T().file;au.play().catch(()=>{if(my!==seq||!on)return;on=false;spinT=0;arm(false);$('note').textContent='This song would not play.';show()})}
+ if(T().file){if(au.src!==songUrl()){au.src=songUrl();au.currentTime=s0()}else if(au.ended||au.currentTime<s0())au.currentTime=s0();au.play().catch(()=>{if(my!==seq||!on)return;on=false;spinT=0;arm(false);$('note').textContent='This song would not play.';show()})}
  else{bus();boxBus=ac.createGain();boxBus.gain.value=1.8;boxBus.connect(master);nextN=ac.currentTime+.05;step=0;spinT=1}
- tick=setInterval(()=>{if(T().file){pos=au.duration?au.currentTime/au.duration:0}else{box();pos+=.1/boxLen();if(pos>=1)return pick(cur+1,true)}$('seek').value=pos*1000;setArm()},100)}
+ tick=setInterval(()=>{if(T().file){pos=au.duration?Math.max(0,(au.currentTime-s0())/(au.duration-s0())):0}else{box();pos+=.1/boxLen();if(pos>=1)return pick(cur+1,true)}$('seek').value=pos*1000;setArm()},100)}
 let selfPause=false;
 au.onplaying=()=>{if(on)spinT=1;pstate()};au.onwaiting=()=>{spinT=0};
 /* if the phone pauses the music itself (lock screen, headphones), stop the record and lift the arm too */
@@ -408,17 +415,16 @@ async function pick(i,go){const my=++seq,resume=go||on;halt();cur=(i+S.songs.len
 au.onended=()=>pick(cur+1,true);
 /* lock screen: song name, artist and cover photo, with play, pause, next and previous */
 const ms=navigator.mediaSession;let lockSong=-1;
-function lock(){if(!ms)return;try{if(lockSong!==cur&&window.MediaMetadata){lockSong=cur;ms.metadata=new MediaMetadata({title:T().name,artist:S.artist||'jenna & friends',album:S.title,artwork:[{src:new URL(T().photo,location.href).href,sizes:'1080x1080',type:'image/jpeg'}]})}ms.playbackState=on?'playing':'paused'}catch{}}
+function lock(){if(!ms)return;try{if(lockSong!==cur&&window.MediaMetadata){lockSong=cur;ms.metadata=new MediaMetadata({title:T().name,artist:S.artist||'jenna & friends',album:S.title,artwork:[{src:new URL(T().photo,location.href).href,sizes:'600x600',type:'image/jpeg'}]})}ms.playbackState=on?'playing':'paused'}catch{}}
 function pstate(){try{if(ms?.setPositionState&&au.duration&&isFinite(au.duration))ms.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch{}}
 if(ms){const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch{}};h('play',()=>{if(!on)play()});h('pause',()=>{if(on)stop()});h('stop',()=>{if(on)stop()});
  h('nexttrack',()=>pick(cur+1,true));h('previoustrack',()=>pick(cur-1,true));
- h('seekto',d=>{if(T().file&&au.duration&&d.seekTime!=null){au.currentTime=d.seekTime;pos=au.currentTime/au.duration;$('seek').value=pos*1000;setArm();pstate()}})}
+ h('seekto',d=>{if(T().file&&au.duration&&d.seekTime!=null){au.currentTime=Math.max(s0(),d.seekTime);pos=(au.currentTime-s0())/(au.duration-s0());$('seek').value=pos*1000;setArm();pstate()}})}
 au.ondurationchange=au.onseeked=pstate;
 $('songs').innerHTML=S.songs.map((s,i)=>`<li><button id="song${i}"><span class="n">${i+1}.</span><span class="t"></span><img class="mk" src="stickers/star-red.png" alt=""></button></li>`).join('');
 S.songs.forEach((s,i)=>{const b=$('song'+i);b.querySelector('.t').textContent=s.name;b.onclick=()=>i===cur?(on?stop():play()):pick(i,true)});
-S.songs.forEach(s=>{new Image().src=s.photo});
 $('pp').onclick=$('mini').onclick=()=>on?stop():play();
-$('seek').oninput=e=>{pos=e.target.value/1000;if(T().file&&au.duration)au.currentTime=pos*au.duration;setArm()};
+$('seek').oninput=e=>{pos=e.target.value/1000;if(T().file&&au.duration)au.currentTime=s0()+pos*(au.duration-s0());setArm()};
 {const n=String(S.songsNote||'').trim();$('soon').textContent=n;$('soon').hidden=!n||S.songs.every(s=>s.file)}
 $('title').textContent=S.title;if(/^https:\/\//.test(S.listenLink)){$('out').href=S.listenLink;$('out').hidden=false}
 $('art').src=T().photo;show();
@@ -512,7 +518,7 @@ function add(k){const n=put.length,tape=isTape(k);
  const s=tape?{k,tape,x:[150,450,300,140,460][n%5],y:[70,450,840,1220,1560][n%5]+(n/5|0)*60,s:SIZES.t[0],r:(n%2?1:-1)*(.15+Math.random()*.3)}
   :{k,tape,x:n%2?500:105,y:120+(n*387+(n/4|0)*130)%1480,s:SIZES.s[1],r:(Math.random()-.5)*.4};
  put.push(s);sel=s;$('hint').textContent=HINT;ting();draw()}
-function picker(id,list){for(const k of list){const b=document.createElement('button');b.setAttribute('aria-label','Add '+nice(k)+(isTape(k)?'':' sticker'));const m=document.createElement('img');m.src='stickers/'+k+'.png';m.alt='';b.append(m);b.onclick=()=>add(k);$(id).append(b)}}
+function picker(id,list){for(const k of list){const b=document.createElement('button');b.setAttribute('aria-label','Add '+nice(k)+(isTape(k)?'':' sticker'));const m=document.createElement('img');m.loading='lazy';m.src='stickers/'+k+'.png';m.alt='';b.append(m);b.onclick=()=>add(k);$(id).append(b)}}
 picker('stick',STICKERS);picker('tapes',TAPES);
 const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*1800/r.height]};
 const inside=(s,[a,b])=>{if(!ok(s.k))return false;const im=IMG[s.k],w=s.s,h=w*im.naturalHeight/im.naturalWidth,dx=a-s.x,dy=b-s.y,co=Math.cos(-s.r),si=Math.sin(-s.r);return Math.abs(dx*co-dy*si)<w/2+10&&Math.abs(dx*si+dy*co)<h/2+10};
